@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>NILA.edu — Project Documentation (S04)</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 12mm 13mm 12mm 13mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        color: #171717;
+        background: #ffffff;
+        font-family: Inter, 'Segoe UI', Arial, sans-serif;
+        font-size: 9.9pt;
+        line-height: 1.44;
+      }
+      header.doc-head {
+        border-bottom: 2px solid #171717;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+      .kicker {
+        font-size: 8.5pt;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #10a37f;
+        margin-bottom: 4px;
+      }
+      h1 {
+        margin: 0 0 6px 0;
+        font-size: 20pt;
+        line-height: 1.15;
+        color: #0d0d0d;
+      }
+      .meta {
+        font-size: 9pt;
+        color: #525252;
+      }
+      h2 {
+        margin: 13px 0 5px 0;
+        padding-left: 8px;
+        border-left: 3.5px solid #10a37f;
+        font-size: 12.5pt;
+        color: #0d0d0d;
+        page-break-after: avoid;
+      }
+      h3 {
+        margin: 11px 0 4px 0;
+        font-size: 10.6pt;
+        color: #171717;
+        page-break-after: avoid;
+      }
+      p {
+        margin: 0 0 7px 0;
+      }
+      ul,
+      ol {
+        margin: 4px 0 8px 0;
+        padding-left: 18px;
+      }
+      li {
+        margin-bottom: 3px;
+      }
+      code {
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 9pt;
+        background: #f4f4f4;
+        border: 1px solid #e5e5e5;
+        border-radius: 3px;
+        padding: 1px 4px;
+      }
+      pre {
+        margin: 6px 0 10px 0;
+        padding: 8px 10px;
+        background: #f7f7f7;
+        border: 1px solid #dcdcdc;
+        border-radius: 4px;
+        font-family: Consolas, 'Courier New', monospace;
+        font-size: 8.5pt;
+        line-height: 1.4;
+        white-space: pre-wrap;
+        break-inside: avoid;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 6px 0 10px 0;
+        font-size: 9.2pt;
+        break-inside: avoid;
+      }
+      th,
+      td {
+        border: 1px solid #d4d4d4;
+        padding: 5px 7px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f4f4f4;
+        font-weight: 700;
+        color: #0d0d0d;
+      }
+      .card {
+        border: 1px solid #d4d4d4;
+        border-radius: 5px;
+        padding: 9px 11px;
+        background: #fafafa;
+        margin: 7px 0 10px 0;
+        break-inside: avoid;
+      }
+      .diagram-wrap {
+        border: 1px solid #d4d4d4;
+        border-radius: 5px;
+        padding: 10px;
+        background: #ffffff;
+        margin: 8px 0 10px 0;
+        break-inside: avoid;
+      }
+      footer.note {
+        margin-top: 16px;
+        padding-top: 8px;
+        border-top: 1px solid #d4d4d4;
+        font-size: 8.5pt;
+        color: #525252;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="doc-head">
+      <div class="kicker">CODE-ARENAX: Hack the Vibe 2026 • Deliverable S04</div>
+      <h1>NILA.edu — Adaptive Learning &amp; Narrated Explainer Studio</h1>
+      <div class="meta">
+        <strong>Track:</strong> Educational Problem Solver Track &nbsp;|&nbsp;
+        <strong>Advanced Challenges:</strong> A02 &amp; A07 &nbsp;|&nbsp;
+        <strong>Live App:</strong> https://nila-edu.vercel.app
+      </div>
+    </header>
+
+    <h2>1. Project Overview</h2>
+    <p>
+      <strong>NILA.edu</strong> is a full-stack adaptive learning and AI-driven narrated video explanation studio.
+      It combines prerequisite-aware mastery tracking, a deterministic optimization-based study planner (<strong>A02</strong>),
+      Gemini-generated visual lesson scripting with selectable models and user-supplied API keys, a fault-tolerant 7-stage
+      <strong>3b1b/manim (ManimGL) + Kokoro-82M</strong> video pipeline (<strong>A07</strong>), instant browser canvas
+      playback with <code>.webm</code> export, a native Windows desktop app &amp; installer, and a standalone
+      <strong>NILA</strong> integration plugin.
+    </p>
+
+    <h2>2. Selected Problem-Solving Track</h2>
+    <div class="card">
+      <strong>Track:</strong> Educational Problem Solver Track (Hack the Vibe 2026)<br />
+      <strong>Mandatory Requirements Met:</strong> <code>M01</code>–<code>M08</code> (complete end-to-end architecture,
+      normalized database, authentication &amp; RBAC, state-machine workflows, analytics, defensive math/input validation,
+      accessible responsive UI, Docker/Vercel/Windows deployment &amp; documentation).<br />
+      <strong>Declared Advanced Challenges:</strong> <code>A02</code> (Intelligent Decisions &amp; Optimization) and
+      <code>A07</code> (Automated Multi-Step Workflow).
+    </div>
+
+    <h2>3. Problem Statement &amp; Intended Users</h2>
+    <p>
+      Students frequently struggle in technical subjects for two compounding reasons: (1) they attempt advanced topics
+      before mastering prerequisite foundations under unrealistic time constraints, and (2) static slide decks rarely build
+      spatial or algebraic intuition. NILA.edu solves both issues inside one unified platform for three user groups:
+    </p>
+    <ul>
+      <li><strong>Students:</strong> Enroll via course codes, receive personalized DAG-ordered schedules and overload diagnostics, practice prerequisite-locked assessments, query an embedded ChatGPT-style Socratic assistant, and watch/download narrated animated videos.</li>
+      <li><strong>Instructors:</strong> Author courses, topic prerequisite graphs (DAGs), assessments, and JSON visual lesson specs; generate multi-scene animations from natural-language prompts with custom Gemini models and length presets.</li>
+      <li><strong>Administrators:</strong> Govern user roles and audit logs, monitor pipeline throughput, verify live TTS hardware health, and test A07 resilience using fault-injection controls.</li>
+    </ul>
+
+    <h2>4. Implemented Features</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 14%">Area</th>
+          <th style="width: 28%">Feature</th>
+          <th style="width: 58%">Implementation Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>M01–M02</strong></td>
+          <td>Course, DAG &amp; SQLite Schema</td>
+          <td>18 normalized tables in <code>backend/app/models.py</code> running with <code>PRAGMA foreign_keys=ON</code> and WAL journaling.</td>
+        </tr>
+        <tr>
+          <td><strong>M03</strong></td>
+          <td>Security &amp; RBAC</td>
+          <td><code>scrypt</code> password hashing, HttpOnly cookie sessions, CSRF double-submit header validation, 5-attempt lockout, Bearer API tokens, and centralized resource guards in <code>authz.py</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>M04</strong></td>
+          <td>Mastery &amp; Assessment Engine</td>
+          <td>Explicit <code>TRANSITION_TABLE</code> state machine (<code>assigned</code> → <code>in_progress</code> → <code>submitted</code> → <code>graded</code>/<code>remediation_required</code>), ≥60% prerequisite gate, late decay, EMA mastery, and idempotency keys.</td>
+        </tr>
+        <tr>
+          <td><strong>M05</strong></td>
+          <td>Analytics &amp; Search</td>
+          <td>Server-side search, filter, sort, pagination, cohort mastery metrics, and weekly study telemetry in <code>analytics.py</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>M06</strong></td>
+          <td>AST Sandbox &amp; Error Envelope</td>
+          <td>Unified <code>{error:{code,message,details}}</code> format, duplicate render deduplication, and Python <code>ast</code> whitelisting for graph expressions (<code>safe_expr.py</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>AI &amp; Video</strong></td>
+          <td>Model Selector, BYOK, Long Render &amp; Export</td>
+          <td>Selectable Gemini presets/custom IDs, local BYOK <code>X-Gemini-API-Key</code>, <code>Short</code>–<code>Extended</code> lengths (up to 120 scenes, unlimited render timeout), live 60fps canvas preview, Web Speech API + <code>.webm</code> download.</td>
+        </tr>
+        <tr>
+          <td><strong>Desktop &amp; Skill</strong></td>
+          <td>Windows <code>.exe</code> &amp; Low-Poly Studio</td>
+          <td>Electron NSIS Setup + Portable <code>.exe</code> auto-detecting local backend vs. Vercel; bundled <code>skills/low-poly-studio</code> with 60s PS1/N64 script pack and <code>integrations/nila_plugin</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Technology Stack</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%">Layer</th>
+          <th style="width: 76%">Stack &amp; Key Libraries</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Frontend</strong></td>
+          <td>React 18, TypeScript 5.6, Vite 6, Tailwind CSS v4, TanStack React Query, React Router v6, Recharts, Zod, Lucide Icons, HTML5 Canvas + MediaRecorder</td>
+        </tr>
+        <tr>
+          <td><strong>Backend</strong></td>
+          <td>Python 3.12, FastAPI, Uvicorn, Pydantic v2, Pydantic Settings, SQLAlchemy 2.0, stdlib <code>urllib</code>/<code>wave</code>/<code>ast</code></td>
+        </tr>
+        <tr>
+          <td><strong>Database</strong></td>
+          <td>SQLite (WAL mode, foreign keys enforced, 18 relational tables)</td>
+        </tr>
+        <tr>
+          <td><strong>Rendering &amp; Audio</strong></td>
+          <td>3b1b/manim (<code>manimgl</code> pinned commit <code>fafa083a</code>), PyAV, FFmpeg/FFprobe, Kokoro-82M (<code>kokoro</code> neural offline TTS), Windows SAPI (<code>pyttsx3</code>), Web Speech API</td>
+        </tr>
+        <tr>
+          <td><strong>AI &amp; Packaging</strong></td>
+          <td>Google Gemini REST API (<code>gemini-3.1-flash-lite</code> default + fallback chain), Electron 35 + <code>electron-builder</code> (NSIS &amp; Portable), Vercel Python Serverless, Docker + Mesa + Xvfb</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6. System Architecture &amp; Main Workflow</h2>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 820 210" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NILA.edu System Architecture">
+        <rect x="6" y="6" width="808" height="198" rx="8" fill="#fafafa" stroke="#d4d4d4" />
+        <!-- Column 1: Clients -->
+        <rect x="20" y="24" width="150" height="44" rx="6" fill="#ffffff" stroke="#171717" stroke-width="1.5" />
+        <text x="95" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#171717">React SPA + Canvas</text>
+        <text x="95" y="58" text-anchor="middle" font-size="9" fill="#525252">Chat UI / Studio / Export</text>
+
+        <rect x="20" y="84" width="150" height="44" rx="6" fill="#ffffff" stroke="#171717" stroke-width="1.5" />
+        <text x="95" y="103" text-anchor="middle" font-size="11" font-weight="700" fill="#171717">Electron Desktop</text>
+        <text x="95" y="118" text-anchor="middle" font-size="9" fill="#525252">NSIS Setup &amp; Portable .exe</text>
+
+        <rect x="20" y="144" width="150" height="44" rx="6" fill="#ffffff" stroke="#171717" stroke-width="1.5" />
+        <text x="95" y="163" text-anchor="middle" font-size="11" font-weight="700" fill="#171717">NILA Plugin</text>
+        <text x="95" y="178" text-anchor="middle" font-size="9" fill="#525252">Bearer Token CLI / Agent</text>
+
+        <!-- Arrows to FastAPI -->
+        <line x1="170" y1="46" x2="220" y2="95" stroke="#525252" stroke-width="1.4" />
+        <line x1="170" y1="106" x2="220" y2="106" stroke="#525252" stroke-width="1.4" />
+        <line x1="170" y1="166" x2="220" y2="117" stroke="#525252" stroke-width="1.4" />
+
+        <!-- Column 2: FastAPI Core -->
+        <rect x="220" y="42" width="165" height="128" rx="6" fill="#ffffff" stroke="#10a37f" stroke-width="2" />
+        <text x="302" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#0d0d0d">FastAPI Core</text>
+        <text x="302" y="83" text-anchor="middle" font-size="9" fill="#404040">scrypt Auth + CSRF + RBAC</text>
+        <text x="302" y="99" text-anchor="middle" font-size="9" fill="#404040">11 REST Routers (/api/*)</text>
+        <text x="302" y="115" text-anchor="middle" font-size="9" fill="#404040">Workflow + EMA Mastery</text>
+        <text x="302" y="131" text-anchor="middle" font-size="9" fill="#404040">AST Math Whitelist</text>
+        <text x="302" y="150" text-anchor="middle" font-size="9" font-weight="700" fill="#10a37f">SQLite (WAL + FK)</text>
+
+        <!-- Arrows to Engines -->
+        <line x1="385" y1="70" x2="438" y2="45" stroke="#525252" stroke-width="1.4" />
+        <line x1="385" y1="106" x2="438" y2="106" stroke="#525252" stroke-width="1.4" />
+        <line x1="385" y1="142" x2="438" y2="166" stroke="#525252" stroke-width="1.4" />
+
+        <!-- Column 3: Engines -->
+        <rect x="438" y="22" width="175" height="46" rx="6" fill="#ffffff" stroke="#171717" stroke-width="1.5" />
+        <text x="525" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#171717">A02 Study Planner</text>
+        <text x="525" y="57" text-anchor="middle" font-size="8.8" fill="#525252">DAG Topo + EDF + Relaxations</text>
+
+        <rect x="438" y="83" width="175" height="46" rx="6" fill="#ffffff" stroke="#171717" stroke-width="1.5" />
+        <text x="525" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="#171717">Gemini AI Script Client</text>
+        <text x="525" y="118" text-anchor="middle" font-size="8.8" fill="#525252">Preset/Custom Model + BYOK</text>
+
+        <rect x="438" y="144" width="175" height="46" rx="6" fill="#ffffff" stroke="#171717" stroke-width="1.5" />
+        <text x="525" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#171717">A07 Pipeline Runner</text>
+        <text x="525" y="179" text-anchor="middle" font-size="8.8" fill="#525252">7 Checkpointed Stages + Retries</text>
+
+        <!-- Arrows from A07 to Outputs -->
+        <line x1="613" y1="156" x2="660" y2="95" stroke="#525252" stroke-width="1.4" />
+        <line x1="613" y1="167" x2="660" y2="145" stroke="#525252" stroke-width="1.4" />
+        <line x1="613" y1="178" x2="660" y2="178" stroke="#525252" stroke-width="1.4" />
+
+        <!-- Column 4: Outputs -->
+        <rect x="660" y="72" width="140" height="38" rx="6" fill="#ffffff" stroke="#10a37f" stroke-width="1.5" />
+        <text x="730" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#171717">Kokoro-82M TTS</text>
+        <text x="730" y="103" text-anchor="middle" font-size="8.5" fill="#525252">24kHz WAV + Fallback</text>
+
+        <rect x="660" y="120" width="140" height="38" rx="6" fill="#ffffff" stroke="#10a37f" stroke-width="1.5" />
+        <text x="730" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#171717">3b1b ManimGL</text>
+        <text x="730" y="151" text-anchor="middle" font-size="8.5" fill="#525252">Headless 720p MP4</text>
+
+        <rect x="660" y="164" width="140" height="32" rx="6" fill="#ffffff" stroke="#171717" stroke-width="1.5" />
+        <text x="730" y="184" text-anchor="middle" font-size="9.5" font-weight="700" fill="#171717">VTT + Atomic Publish</text>
+      </svg>
+    </div>
+    <ol>
+      <li><strong>Authenticate &amp; Discover:</strong> Learners sign in via cookie/CSRF sessions and inspect course prerequisite DAGs.</li>
+      <li><strong>Optimize Study Plan:</strong> A02 computes prerequisite-valid study blocks + spaced reviews and suggests relaxations when overloaded.</li>
+      <li><strong>Generate Explainer Spec:</strong> Prompts route to Gemini with active model/length/BYOK headers and return schema-validated visual blocks.</li>
+      <li><strong>Interactive Playback &amp; Export:</strong> Browser plays animations at 60fps with Web Speech voice and exports <code>.webm</code> video immediately.</li>
+      <li><strong>Checkpointed Local Render:</strong> On local/Docker nodes, A07 caches Kokoro speech, runs ManimGL + FFmpeg muxing, builds WebVTT captions, and atomically publishes MP4 lessons.</li>
+      <li><strong>Assess &amp; Remediate:</strong> Quiz grades update EMA mastery and trigger explainer video remediation when scores fall below mastery thresholds.</li>
+    </ol>
+
+    <h2>7. Two Selected Advanced Challenges (IDs &amp; Implementation Details)</h2>
+    <div class="card">
+      <h3>A02 — Intelligent Decisions &amp; Optimization (<code>backend/app/services/planner/</code>)</h3>
+      <ul>
+        <li><strong>DAG Validation (<code>graph.py</code>):</strong> Kahn topological sort rejects circular prerequisites before planning.</li>
+        <li><strong>Precedence-Adjusted EDF (<code>solver.py</code>):</strong> Propagates tightest deadlines backward from dependent topics and allocates hours sequentially while filtering out blackout dates and capping daily blocks.</li>
+        <li><strong>Infeasibility Diagnostics &amp; Minimal Relaxations (<code>relax.py</code>, <code>explain.py</code>):</strong> Audits cumulative demand against cumulative capacity at every distinct deadline; when infeasible, runs binary search to identify minimal daily hour boosts, deadline extensions, or optional topic deferrals—each re-verified through the solver.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>A07 — Automated Multi-Step Workflow (<code>backend/app/pipeline/</code>)</h3>
+      <ul>
+        <li><strong>7 Checkpointed Stages (<code>steps.py</code>):</strong> <code>validate_spec</code> → <code>synthesize_audio</code> (SHA-256 cached) → <code>build_soundtrack</code> → <code>render_video</code> (3b1b <code>manimgl</code>) → <code>mux</code> (<code>ffmpeg</code>) → <code>captions</code> (WebVTT + chapter JSON) → <code>publish</code>.</li>
+        <li><strong>Fault Tolerance &amp; Recovery (<code>runner.py</code>):</strong> Exponential retry backoff per step, 5-second worker heartbeats for interrupted-run recovery on restart, <code>input_hash</code> + artifact verification for skipping succeeded steps on resume, and atomic directory swap (<code>.tmp</code> → <code>os.replace</code>) so failures never corrupt live published videos.</li>
+      </ul>
+    </div>
+
+    <h2>8. Setup &amp; Deployment Information</h2>
+    <pre># 1. Configure environment from template (set real secrets locally in .env only; never commit .env)
+cp .env.example .env
+
+# 2. Backend &amp; Frontend local setup
+uv sync --project backend
+npm --prefix frontend install &amp;&amp; npm --prefix frontend run build
+uv run --project backend uvicorn app.main:create_app --factory --app-dir backend --host 127.0.0.1 --port 8000
+
+# 3. Run automated test suite
+uv run --project backend pytest -c backend/pyproject.toml backend/tests -q
+
+# 4. Build Windows Desktop Installer (.exe)
+cd desktop &amp;&amp; npm install &amp;&amp; npm run dist</pre>
+    <ul>
+      <li><strong>Deployment Targets:</strong> Live web deployment on Vercel (<code>https://nila-edu.vercel.app</code> via <code>vercel.json</code> + <code>api/index.py</code>), full-stack Docker container (<code>Dockerfile</code> with <code>xvfb-run</code> and Mesa OpenGL), and standalone Windows NSIS Installer (<code>NILA.edu-Setup-1.0.0.exe</code>).</li>
+      <li><strong>Required Production Env Vars:</strong> <code>NILAEDU_SECRET_KEY</code>, <code>NILAEDU_COOKIE_SECURE=true</code>, <code>GEMINI_API_KEY</code> (configured via Vercel/host encrypted secret stores; optional per-request BYOK supported via UI), <code>NILAEDU_GEMINI_MODEL</code>, and <code>NILAEDU_MANIM_TIMEOUT_S=0</code>.</li>
+    </ul>
+
+    <h2>9. Testing &amp; Edge Cases</h2>
+    <ul>
+      <li><strong>Automated Pytest Suite (24 Passing Tests):</strong> Covers password lockout, CSRF enforcement, RBAC course isolation, DAG cycle rejection, overload infeasibility &amp; relaxation verification, idempotent quiz submissions, prerequisite ≥60% blocking, fault injection (<code>once</code> and <code>always</code>) + checkpoint resume, AST math whitelisting, 25-block long specs, unlimited timeout propagation (<code>timeout=None</code>), custom header credential forwarding, and live TTS verification.</li>
+      <li><strong>Hardware &amp; Render Verification:</strong> Verified offline Kokoro-82M neural synthesis (<code>24000 Hz</code> mono PCM WAV with real vocal RMS/peak amplitude), headless ManimGL + FFmpeg E2E MP4 rendering, live Vercel API health/chat/studio endpoints, TypeScript production compilation, and Electron Windows installer packaging.</li>
+      <li><strong>Handled Edge Cases:</strong> Invalid math expressions rejected by AST parser before render; overlapping subtitles prevented; missing local ManimGL/FFmpeg gracefully degrades to bundled sample clip + live captions on serverless hosts; duplicate simultaneous renders deduplicated by <code>settings_hash</code>.</li>
+    </ul>
+
+    <h2>10. Known Limitations &amp; Incomplete Features</h2>
+    <ul>
+      <li><strong>Serverless Video Rendering vs. Local Rendering:</strong> Vercel Serverless Functions cannot run OpenGL (<code>manimgl</code>), PyTorch (<code>kokoro</code>), or <code>ffmpeg</code>. On the live Vercel URL, Gemini generates fresh visual scripts played at 60fps in the browser with Web Speech narration and downloadable <code>.webm</code> export, whereas the A07 server MP4 publish endpoint uses the bundled ManimGL sample clip with freshly built captions. Full custom <code>.mp4</code> compilation runs locally or in Docker.</li>
+      <li><strong>Ephemeral Serverless Storage:</strong> SQLite storage on Vercel resides in ephemeral <code>/tmp</code> and resets across cold function recycles; durable multi-tenant deployments require managed Postgres + external object storage.</li>
+      <li><strong>Low-Poly 3D Studio CLI Dependency:</strong> Exporting 1080p MP4s via <code>skills/low-poly-studio/scripts/render_studio.py</code> requires an external HyperFrames + Three.js <code>kit/</code> directory (<code>anim.py</code>).</li>
+      <li><strong>Planned Future Work:</strong> Managed cloud database/object storage integration, real-time collaborative classrooms, and OAuth/email verification flows.</li>
+    </ul>
+
+    <footer class="note">
+      Security Notice: This document intentionally omits all passwords, API keys, tokens, and private credentials. Test login access for the live evaluation instance is arranged privately with the organizers.
+    </footer>
+  </body>
+</html>
